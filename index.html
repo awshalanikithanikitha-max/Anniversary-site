@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>1 Year Anniversary 💖</title>
+
+  <style>
+    body{
+      background: linear-gradient(135deg,#ff9a9e,#fad0c4);
+      font-family: Arial, sans-serif;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      min-height:100vh;
+      margin:0;
+    }
+
+    .container{
+      background:white;
+      width:90%;
+      max-width:650px;
+      padding:30px;
+      border-radius:20px;
+      box-shadow:0 10px 25px rgba(0,0,0,0.2);
+      text-align:center;
+    }
+
+    h1{
+      color:#ff4d6d;
+    }
+
+    .question{
+      margin:25px 0;
+      font-size:20px;
+      color:#333;
+    }
+
+    button{
+      padding:12px 25px;
+      margin:10px;
+      border:none;
+      border-radius:12px;
+      cursor:pointer;
+      font-size:16px;
+      transition:0.3s;
+    }
+
+    .yes{
+      background:#ff4d6d;
+      color:white;
+    }
+
+    .no{
+      background:#444;
+      color:white;
+    }
+
+    button:hover{
+      transform:scale(1.08);
+    }
+
+    #result{
+      margin-top:20px;
+      font-size:24px;
+      color:#ff4d6d;
+      font-weight:bold;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <h1>💖 Our 1 Year Anniversary 💖</h1>
+
+  <div id="quiz"></div>
+
+  <div id="result"></div>
+
+</div>
+
+<script>
+
+const questions = [
+
+"1. Do you still love me if I don't want children? 👶",
+"2. Do I annoy you? 😭",
+"3. Is living with me your best decision? 🏡",
+"4. Do you really want me? ❤️",
+"5. I have trust issues, do you still trust me? 🤍",
+"6. Have you survived my mood swings successfully for 1 year? 😂",
+"7. Do you still choose me when I'm cancer? ♋",
+"8. Do you secretly enjoy my overthinking and all the stuff I do? 🤭",
+"9. Do you secretly hate me? 😤",
+"10. Would you ever cheat on me? 👀",
+"11. Do you still love me even if I steal your money? 💸",
+"12. Am I more dramatic than most movies? 🎭",
+"13. Do I love you? 💖",
+"14. Are we the cutest couple? 🥹",
+"15. Are you ready forever with me? ♾️"
+
+];
+
+let current = 0;
+let yesCount = 0;
+let noCount = 0;
+
+const quiz = document.getElementById("quiz");
+const result = document.getElementById("result");
+
+function showQuestion(){
+
+  if(current < questions.length){
+
+    quiz.innerHTML = `
+      <div class="question">
+        ${questions[current]}
+      </div>
+
+      <button class="yes" onclick="answer('yes')">
+        YES 💖
+      </button>
+
+      <button class="no" onclick="answer('no')">
+        NO 😭
+      </button>
+    `;
+
+  } else {
+
+    quiz.innerHTML = "";
+
+    result.innerHTML = `
+      🎉 Anniversary Test Completed 🎉 <br><br>
+
+      YES Answers: ${yesCount} 💖 <br>
+      NO Answers: ${noCount} 😭
+    `;
+  }
+}
+
+function answer(choice){
+
+  if(choice === "yes"){
+    yesCount++;
+  } else {
+    noCount++;
+  }
+
+  current++;
+  showQuestion();
+}
+
+showQuestion();
+
+</script>
+
+</body>
+</html>
